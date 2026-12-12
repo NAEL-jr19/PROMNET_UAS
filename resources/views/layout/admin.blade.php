@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Sistem Perpustakaan Terpadu</title>
+  <title>Admin Adventure Shop</title>
 
   <!-- SEO Optimization -->
-  <meta name="description" content="Admin Sistem Perpustakaan Terpadu">
-  <meta name="author" content="Admin SiPerdu">
+  <meta name="description" content="Admin Adventure Shop">
+  <meta name="author" content="Admin Adventure Shop">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{asset('assetsAdmin/images/favicon.ico')}}">
@@ -68,12 +68,14 @@
       </div>
 
       <!-- Mid navbar: search pill -->
-      <div class="navbar-search-wrapper">
-        <input type="text" class="navbar-search-input" placeholder="Search anything in Spark..." id="main-search">
-        <button class="navbar-search-btn" aria-label="Search">
+      <form action="{{ route('admin.produk.index') }}" method="GET" class="navbar-search-wrapper">
+        <input type="text" class="navbar-search-input" placeholder="Cari produk..." id="main-search" name="q"
+          value="{{ request('q') }}">
+
+        <button type="submit" class="navbar-search-btn" aria-label="Search">
           <i class="bi bi-search"></i>
         </button>
-      </div>
+      </form>
 
       <!-- Right actions -->
       <div class="navbar-actions">

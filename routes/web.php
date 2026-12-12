@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\Admin\BukuController;
-use App\Http\Controllers\Admin\DashboardController;
+
+use App\Http\Controllers\Admin\DashboardController;  
+use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -10,7 +11,7 @@ use Illuminate\Support\Facades\Auth;
 
 // ===== POV USER ===== //
 Route::get('/', [HomeController::class, 'beranda'])->name('user.beranda');
-Route::get('/katalog-buku', [HomeController::class, 'katalogBuku'])->name('user.katalog-buku');
+Route::get('/katalog-produk', [HomeController::class, 'katalogProduk'])->name('user.katalog-produk');
 
 // ===== PENGARAH SETELAH LOGIN / REGISTER ===== //
 Route::get('/dashboard', function () {
@@ -25,7 +26,7 @@ Route::get('/dashboard', function () {
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::resource('buku', BukuController::class);
+    Route::resource('produk', ProdukController::class);
 });
 
 // ===== PROFILE ===== //

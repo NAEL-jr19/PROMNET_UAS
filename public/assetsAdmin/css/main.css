@@ -2214,6 +2214,15 @@ span.flatpickr-weekday {
     white-space: nowrap;
 }
 
+.table-custom td,
+.table-description {
+    white-space: normal;
+    min-width: 200px;
+    max-width: 300px;
+    overflow-wrap: break-word;
+    line-height: 1.5;;
+}
+
 .table-custom th {
     background-color: #F8FAF9;
     color: var(--text-muted-green);

@@ -10,11 +10,11 @@ class Kategori extends Model
     protected $table = 'kategori';
  
     // Kolom yang boleh diisi secara massal (create / update)
-    protected $fillable = ['nama_kategori'];
+    protected $fillable = ['nama_kategori', 'foto'];
  
-    // Satu kategori memiliki banyak buku
-    public function buku()
+    // Satu kategori memiliki banyak produk
+    public function produk()
     {
-        return $this->hasMany(Buku::class);
+        return $this->hasMany(Produk::class, 'kategori_id');
     }
 }

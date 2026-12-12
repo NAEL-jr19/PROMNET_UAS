@@ -1,6 +1,6 @@
 @extends('layout.user')
  
-@section('title', 'Akses Ditolak - Sistem Perpustakaan Terpadu')
+@section('title', 'Akses Ditolak - e-commerce Adventure Shop')
  
 @section('content')
     <section class="section-padding">

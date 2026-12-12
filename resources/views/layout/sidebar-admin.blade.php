@@ -6,7 +6,7 @@
   <!-- Brand Logo / Identity -->
   <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
     <i class="bi bi-asterisk"></i>
-    <span>Admin SiPerdu</span>
+    <span>Admin Adventure Shop</span>
   </a>
 
   <!-- Navigation Menu -->
@@ -26,14 +26,14 @@
         </li>
       </ul>
 
-      <!-- data buku -->
+      <!-- data produk -->
       <ul class="sidebar-menu-list">
         <li class="sidebar-menu-item">
-          <a href="{{ route('admin.buku.index') }}"
-            class="sidebar-menu-link {{ request()->routeIs('admin.buku.*') ? 'active' : '' }}" id="menu-buku"
-            title="Data Buku">
+          <a href="{{ route('admin.produk.index') }}"
+            class="sidebar-menu-link {{ request()->routeIs('admin.produk.*') ? 'active' : '' }}" id="menu-produk"
+            title="Data Produk">
             <i class="bi bi-book"></i>
-            <span>Data Buku</span>
+            <span>Data Produk</span>
           </a>
         </li>
       </ul>
