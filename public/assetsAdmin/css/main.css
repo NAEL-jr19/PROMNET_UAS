@@ -55,24 +55,24 @@
     --bs-body-bg: #F4F6F5; /* Canvas background: light, warm grayish-green */
     --bs-body-font-family: 'Plus Jakarta Sans', sans-serif;
     
-    --brand-forest-dark: #051C12;     /* Core sidebar/brand background */
+    --brand-forest-dark: #0c113b;     /* Core sidebar/brand background */
     --brand-forest-medium: #072F1F;   /* Alert banner / dark card BG */
-    --brand-forest-light: #1A3E30;    /* Interactive elements in dark mode */
-    --brand-lime: #B4F105;            /* Lime-yellow accent highlight */
-    --brand-lime-hover: #c1f824;      
-    --brand-lime-translucent: rgba(180, 241, 5, 0.15);
+    --brand-forest-light: #5d569b;    /* Interactive elements in dark mode */
+    --brand-lime: #b0b5fb;            /* Lime-yellow accent highlight */
+    --brand-lime-hover: #b0b5fb;      
+    --brand-lime-translucent: rgb(51, 93, 200);
     
     --text-main: #0B130F;             /* Dark headers, main labels */
-    --text-muted-green: #6C7E75;      /* Secondary labels, muted details */
-    --text-sidebar-muted: #879A91;    /* Sidebar inactive link labels */
+    --text-muted-green: #6e727d;      /* Secondary labels, muted details */
+    --text-sidebar-muted: #878e9a;    /* Sidebar inactive link labels */
     
     --card-background: #FFFFFF;
     --border-light: #E9EFEF;
-    --border-dark-green: rgba(255, 255, 255, 0.1);
+    --border-dark-green: rgba(255, 0, 0, 0.1);
     
     /* System Colors */
     --sys-green: #22C55E;
-    --sys-green-bg: #DCFCE7;
+    --sys-green-bg: #dcdffc;
     --sys-red: #EF4444;
     --sys-red-bg: #FEE2E2;
     --sys-orange: #F97316;
@@ -610,7 +610,7 @@ body.sidebar-minimized .sidebar-profile {
     background-color: var(--sys-green);
     border-radius: 50rem;
     border: 2px solid #FFFFFF;
-    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
     animation: statusPulse 2s infinite;
 }
 

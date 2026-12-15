@@ -14,8 +14,15 @@ Version      : 1.0
 
 html,
 body { height: 100%;position:relative;  }
-h1,
-h2,
+h1 {
+	font-family: "Jost", sans-serif;
+	color: #120157;
+}
+h2 {
+	font-family: "Jost", sans-serif;
+	color: #120157;
+}
+
 h3,
 h4,
 h5,
@@ -23,7 +30,7 @@ h6 {
   letter-spacing: 0px;
   margin: 0px; 
   font-family: "Jost", sans-serif;
-  color: #000000;
+  color: #ffffff;
   font-weight: 400;
 }
 a {
@@ -66,10 +73,26 @@ fieldset {
 
 
 ul{
-	list-style:none;
-	font-family: "Jost", sans-serif;
+	list-style: none;
 	font-weight: 500px;
+	display: flex;
+	gap: 50px;
+	font-size: 20px;	
 }
+
+nav ul, .navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 50px;
+}
+
+.single_footer ul {
+    display: block;
+	list-style: none;
+	margin-bottom: 8px;
+}
+
+
 
 .section-padding {padding:80px 0;}
 
@@ -219,6 +242,60 @@ margin-top: 0px;
 	border-bottom: 1px solid #ddd;
 }
 
+/* KATALOG PRODUK */
+.katalog-produk .row > div {
+    display: flex;
+}
+
+.katalog-produk .single_course {
+    width: 100%;
+    height: 100%;
+}
+
+.katalog-produk .single_c_img {
+    width: 100%;
+    height: 200px;
+	position: relative;
+    overflow: visible;
+}
+
+.katalog-produk .single_c_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.katalog-produk .single_c_img > div {
+    width: 100%;
+    height: 200px !important;
+}
+
+.section-top {
+	padding-top:150px;
+	position: relative;
+	background: url(../img/bg/section-top.jpg);
+	background-size: cover;
+	background-position: center;
+	padding-bottom: 90px;
+}
+
+.section-top-title {
+	position: relative;
+}
+@media only screen and (max-width:480px) { 
+    .section-top-title { width: 100% }
+}
+.section-top-title h1 {
+	margin-bottom: 10px;
+	text-transform: capitalize;
+	font-weight: 700;
+	font-size: 50px;
+}
+
+.katalog-produk .single_course h4 {
+    margin-top: 40px;
+}
 
 /*
 * ----------------------------------------------------------------------------------------
@@ -242,19 +319,29 @@ margin-top: 0px;
 	transition: 0.3s;
 }
 .single_course:hover .single_c_img span{background: #f26b65;} 
-.single_course i {
-	color: #f26b65;
-	margin: 0 1px;
+
+
+
+
+.single_course .price {
+	background: #fff;
+	color: #525fe1;
+	text-align: center;
+	padding: 10px 20px;
+	border-radius: 5px;
+	margin-top: 15px;
+	font-size: 18px;
+	transition: 0.3s;
+	font-family: "Inria Sans", sans-serif;
+	font-weight: 600;
+	border-top: 1px solid #e8e8e9;
+	padding-bottom: 20px;
 }
-
-.single_course h4 a:hover{color:#525fe1;}
-.single_course p{
-	margin-right:5px;
-	color: #ffffff;
-	margin-bottom: 25px;
+.single_course:hover .price{color: #f26b65;} 
+.cour_btn{
+	float: right;
+	margin-top:70px;
 }
-
-
 
 /*
 * ----------------------------------------------------------------------------------------
@@ -331,27 +418,37 @@ padding:20px 0;
 
 /*
 * ----------------------------------------------------------------------------------------
-* KATALOG PRODUK
+* 
 * ----------------------------------------------------------------------------------------
 */
-.section-top {
-	padding-top:150px;
-	position: relative;
-	background: url(../img/bg/section-top.jpg);
-	background-size: cover;
-	background-position: center;
-	padding-bottom: 90px;
+
+
+/*
+* ----------------------------------------------------------------------------------------
+* TRANSISI NGEBLUR
+* ----------------------------------------------------------------------------------------
+*/
+.produk-item {
+    transition: filter 0.35s ease, opacity 0.35s ease,
+                transform 0.35s ease;
 }
 
-.section-top-title {
-	position: relative;
+.produk-item.produk-blur {
+    filter: blur(8px);
+    opacity: 0;
+    transform: scale(0.96);
 }
-@media only screen and (max-width:480px) { 
-    .section-top-title { width: 100% }
+
+.produk-item.produk-muncul {
+    filter: blur(0);
+    opacity: 1;
+    transform: scale(1);
 }
-.section-top-title h1 {
-	margin-bottom: 10px;
-	text-transform: capitalize;
-	font-weight: 700;
-	font-size: 50px;
-}
+
+
+/*
+* ----------------------------------------------------------------------------------------
+* 
+* ----------------------------------------------------------------------------------------
+*/
+

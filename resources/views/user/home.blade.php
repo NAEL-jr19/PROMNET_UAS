@@ -1,20 +1,53 @@
 @extends('layout.user')
 
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('assetsKapro/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('assetsKapro/css/responsive.css') }}">
+@push('scripts')
+    <script src="{{ asset('assetsUser/js/advntr.js') }}"></script>
+
+
+    @if (session('success'))
+        <script>
+            const modalElement = document.getElementById('pesananBerhasilModal');
+
+            if (modalElement) {
+                bootstrap.Modal.getOrCreateInstance(modalElement).show();
+            }
+        </script>
+    @endif
+
+
+
 @endpush
 
 @section('title', 'Home - Adventure Shop')
 
 @section('content')
 
+
+    <div class="modal fade" id="pesananBerhasilModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+
+                <div class="modal-body text-center">
+                    <h4>✓</h4>
+                    <p class="fw-bold" style="font-size: 20px;">{{ session('success') }}</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal" style="font-size: 20px;">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
     {{-- HERO SECTION --}}
     <section class="py-5" style="background-color: #edf2ed;">
         <div class="container py-4">
             <div class="row align-items-center g-4">
                 <div class="col-lg-6">
-                    <span class="badge bg-success mb-3">
+                    <span class="badge bg-primary mb-3">
                         EXPLORE YOUR ADVENTURE
                     </span>
 
@@ -31,12 +64,12 @@
                         <input type="text" name="search" class="form-control"
                             placeholder="Cari perlengkapan petualangan...">
 
-                        <button type="submit" class="btn btn-success px-4">
+                        <button type="submit" class="btn btn-primary px-4">
                             Cari
                         </button>
                     </form>
 
-                    <a href="{{ route('user.katalog-produk') }}" class="btn btn-success btn-lg">
+                    <a href="{{ route('user.katalog-produk') }}" class="btn btn-primary btn-lg">
                         Jelajahi Produk
                     </a>
                 </div>
@@ -55,30 +88,31 @@
         <div class="container">
 
             <div class="heading_container heading_center">
-                <h2>Our Menu</h2>
+                <h2>Our Gear</h2>
             </div>
 
-            {{-- KATEGORI DARI DATABASE --}}
-            <ul class="filters_menu">
+            {{-- KATEGORI --}}
+            <ul class="filters_menu" id="kategoriFilter">
                 <li class="active">
-                    <a href="{{ route('user.katalog-produk') }}">All</a>
+                    <a href="#" data-filter="all">All</a>
                 </li>
 
                 @foreach ($kategori as $item)
                     <li>
-                        <a href="{{ route('user.katalog-produk', ['kategori_id' => $item->id]) }}">
+                        <a href="#" data-filter="{{ $item->id }}">
                             {{ $item->nama_kategori }}
                         </a>
                     </li>
                 @endforeach
             </ul>
 
-            {{-- PRODUK DARI DATABASE --}}
+            {{-- PRODUK --}}
             <div class="filters-content">
-                <div class="row grid">
+                <div class="row grid" id="daftarProduk">
 
                     @forelse ($produk as $item)
-                        <div class="col-sm-6 col-lg-4 all">
+                        <div class="col-sm-6 col-lg-4 all produk-item" data-kategori-id="{{ $item->kategori_id }}">
+
                             <div class="box">
                                 <div>
                                     <div class="img-box">
@@ -86,7 +120,10 @@
                                             <img src="{{ asset('storage/foto_produk/' . $item->foto) }}"
                                                 alt="{{ $item->nama_produk }}">
                                         @else
-                                            <img src="{{ asset('assetsKapro/images/f1.png') }}" alt="{{ $item->nama_produk }}">
+                                            <div class="d-flex align-items-center justify-content-center bg-light text-muted"
+                                                style="height: 200px;">
+                                                Tidak ada foto
+                                            </div>
                                         @endif
                                     </div>
 
@@ -102,7 +139,7 @@
                                                 Rp {{ number_format($item->harga, 0, ',', '.') }}
                                             </h6>
 
-                                            <a href="{{ route('user.katalog-produk') }}">
+                                            <a href="{{ route('user.produk-detail', $item->id) }}">
                                                 <i class="fa fa-shopping-cart"></i>
                                             </a>
                                         </div>
@@ -133,7 +170,7 @@
                     </p>
                 </div>
 
-                <a href="{{ route('user.katalog-produk') }}" class="btn btn-outline-success">
+                <a href="{{ route('user.katalog-produk') }}" class="btn btn-outline-primary">
                     Lihat Semua
                 </a>
             </div>
@@ -153,7 +190,7 @@
                             @endif
 
                             <div class="card-body">
-                                <small class="text-success">
+                                <small class="text-dark">
                                     {{ $item->kategori->nama_kategori ?? 'Umum' }}
                                 </small>
 
@@ -161,13 +198,13 @@
                                     {{ $item->nama_produk }}
                                 </h5>
 
-                                <p class="fw-bold text-success mb-0">
+                                <p class="fw-bold text-primary mb-0">
                                     Rp {{ number_format($item->harga, 0, ',', '.') }}
                                 </p>
                             </div>
 
                             <div class="card-footer bg-white border-0 pt-0">
-                                <a href="{{ route('user.katalog-produk') }}" class="btn btn-outline-success w-100">
+                                <a href="{{ route('user.produk-detail', $item->id) }}" class="btn btn-outline-primary w-100">
                                     Lihat Produk
                                 </a>
                             </div>
@@ -189,7 +226,7 @@
     <section class="py-5">
         <div class="container">
             <div class="rounded-4 p-5 text-center text-white" style="background-color: #244b36;">
-                <h2 class="fw-bold mb-3">
+                <h2 class="fw-bold mb-3 text-white">
                     Siap Memulai Petualanganmu?
                 </h2>
 
@@ -198,7 +235,7 @@
                     perjalanan dan aktivitas luar ruanganmu.
                 </p>
 
-                <a href="{{ route('user.katalog-produk') }}" class="btn btn-light btn-lg">
+                <a href="{{ route('user.katalog-produk') }}" class="btn btn-success btn-lg">
                     Belanja Sekarang
                 </a>
             </div>

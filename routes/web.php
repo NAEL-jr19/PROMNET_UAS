@@ -1,7 +1,7 @@
 <?php
 
 
-use App\Http\Controllers\Admin\DashboardController;  
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -12,6 +12,15 @@ use Illuminate\Support\Facades\Auth;
 // ===== POV USER ===== //
 Route::get('/', [HomeController::class, 'beranda'])->name('user.beranda');
 Route::get('/katalog-produk', [HomeController::class, 'katalogProduk'])->name('user.katalog-produk');
+Route::get('/produk/{produk}', [HomeController::class, 'detailProduk'])->name('user.produk-detail');
+Route::get('/keranjang', function () {return view('user.produk.cart');})->name('user.cart');
+Route::get('/keranjang/checkout', [HomeController::class, 'checkout'])->name('user.cart.checkout');
+Route::post('/checkout/proses', [HomeController::class, 'prosesCheckout'])->name('user.checkout.proses');
+Route::post('/checkout/langsung/{produk}', [HomeController::class, 'checkoutLangsung'])->name('user.checkout.langsung');
+Route::post('/keranjang/tambah/{produk}', [HomeController::class, 'tambahKeranjang'])->name('user.cart.add');
+Route::post('/keranjang/tambah-jumlah/{id}', [HomeController::class, 'tambahJumlah'])->name('user.cart.tambah');
+Route::post('/keranjang/kurang-jumlah/{id}', [HomeController::class, 'kurangJumlah'])->name('user.cart.kurang');
+Route::post('/keranjang/hapus/{id}', [HomeController::class, 'hapusKeranjang'])->name('user.cart.hapus');
 
 // ===== PENGARAH SETELAH LOGIN / REGISTER ===== //
 Route::get('/dashboard', function () {

@@ -35,6 +35,7 @@
 	<!-- Style CSS -->
 	<link rel="stylesheet" href="{{ asset('assetsUser/css/style.css') }}">
 	<!-- CSS Kata_Prod -->
+
 	@stack('styles')
 </head>
 
@@ -147,7 +148,6 @@
 									<li><a href="{{ route('admin.dashboard') }}">Admin</a></li>
 								@endif
 							@endauth
-
 						</ul>
 					</div>
 				</div><!--- END COL -->
@@ -166,15 +166,15 @@
 						<h4>Info Kontak</h4>
 						<div class="sf_contact">
 							<span class="ti-map"></span>
-							<p>Jl. Perpustakaan No. 1, Indonesia</p>
+							<p>Jl. Petualang No. 1, Indonesia</p>
 						</div>
 						<div class="sf_contact">
 							<span class="ti-mobile"></span>
-							<p>+62 812 3456 7890</p>
+							<p>+62 777 1977 1919</p>
 						</div>
 						<div class="sf_contact">
 							<span class="ti-email"></span>
-							<p>info@perpustakaan.id</p>
+							<p>info@adventure-shop.id</p>
 						</div>
 					</div>
 				</div><!--- END COL -->
@@ -198,7 +198,8 @@
 	<!-- modernizer JS -->
 	<script src="{{ asset('assetsUser/js/modernizr-2.8.3.min.js') }}"></script>
 	<!-- jquery-simple-mobilemenu.min -->
-	<script src="{{ asset('assetsUser/js/jquery-simple-mobilemenu.js') }}"></script>
+	<script src="{{ asset('asse
+	tsUser/js/jquery-simple-mobilemenu.js') }}"></script>
 	<!-- owl-carousel min js  -->
 	<script src="{{ asset('assetsUser/owlcarousel/js/owl.carousel.min.js') }}"></script>
 	<!-- magnific-popup js -->
@@ -211,6 +212,8 @@
 	<script src="{{ asset('assetsUser/js/wow.min.js') }}"></script>
 	<!-- scripts js -->
 	<script src="{{ asset('assetsUser/js/scripts.js') }}"></script>
+	<!-- advntr js -->
+	<script src="{{ asset('assetsUser/js/advntr.js') }}"></script>
 	@stack('scripts')
 	</div>
 	</div>

@@ -11,8 +11,8 @@
 					data-wow-offset="0">
 					<h1>Katalog Produk</h1>
 					<ul>
-						<li><a href="{{ route('user.beranda') }}">Home</a></li>
-						<li> / Katalog Produk</li>
+						<li> Temukan berbagai perlengkapan petualangan dan olahraga terbaik untuk menemani setiap aktivitas
+							outdoor Anda. Kualitas teruji, nyaman dipakai, dan siap diajak menjelajah. </li>
 					</ul>
 				</div>
 			</div>
@@ -21,7 +21,7 @@
 	<!-- END SECTION TOP -->
 
 	<!-- START KATALOG PRODUK  -->
-	<section class=" section-padding">
+	<section class="section-padding katalog-produk">
 		<div class="container">
 			<div class="row">
 				@forelse ($produk as $item)
@@ -33,7 +33,10 @@
 									<img src="{{ asset('storage/foto_produk/' . $item->foto) }}" class="img-fluid"
 										alt="{{ $item->nama_produk }}">
 								@else
-									<img src="{{ asset('assetsUser/img/course/1.png') }}" class="img-fluid" alt="Foto produk">
+									<div class="d-flex align-items-center justify-content-center bg-light text-muted"
+										style="height: 200px;" >
+										Tidak ada foto
+									</div>
 								@endif
 
 								<span>{{ $item->kategori->nama_kategori ?? 'Tanpa Kategori' }}</span>
@@ -43,8 +46,8 @@
 								<a href="#">{{ $item->nama_produk }}</a>
 							</h4>
 
-							<p>Merek: {{ $item->merek ?? '-' }}</p>
-							<p>Harga: Rp{{ number_format($item->harga, 0, ',', '.') }}</p>
+							<p>Merk: {{ $item->merek ?? '-' }}</p>
+							<p> Rp{{ number_format($item->harga, 0, ',', '.') }}</p>
 							<hr>
 
 							<div>
