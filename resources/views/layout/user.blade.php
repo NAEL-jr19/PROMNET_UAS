@@ -155,9 +155,9 @@
 					<div class="single_footer">
 						<h4>Kategori Produk</h4>
 						<ul>
-							<li><a href="#">Gunung</a></li>
-							<li><a href="#">Pantai & Laut</a></li>
-							<li><a href="#">Darat</a></li>
+							<li>Gunung</li>
+							<li>Pantai & Laut</li>
+							<li>Survival & Outdoor</li>
 						</ul>
 					</div>
 				</div><!--- END COL -->

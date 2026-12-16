@@ -15,8 +15,8 @@ Route::get('/katalog-produk', [HomeController::class, 'katalogProduk'])->name('u
 Route::get('/produk/{produk}', [HomeController::class, 'detailProduk'])->name('user.produk-detail');
 Route::get('/keranjang', function () {return view('user.produk.cart');})->name('user.cart');
 Route::get('/keranjang/checkout', [HomeController::class, 'checkout'])->name('user.cart.checkout');
+Route::get('/checkout/langsung/{produk}', [HomeController::class, 'checkoutLangsung'])->name('user.checkout.langsung');
 Route::post('/checkout/proses', [HomeController::class, 'prosesCheckout'])->name('user.checkout.proses');
-Route::post('/checkout/langsung/{produk}', [HomeController::class, 'checkoutLangsung'])->name('user.checkout.langsung');
 Route::post('/keranjang/tambah/{produk}', [HomeController::class, 'tambahKeranjang'])->name('user.cart.add');
 Route::post('/keranjang/tambah-jumlah/{id}', [HomeController::class, 'tambahJumlah'])->name('user.cart.tambah');
 Route::post('/keranjang/kurang-jumlah/{id}', [HomeController::class, 'kurangJumlah'])->name('user.cart.kurang');

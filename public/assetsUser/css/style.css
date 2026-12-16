@@ -243,18 +243,23 @@ margin-top: 0px;
 }
 
 /* KATALOG PRODUK */
+
+.katalog-produk .row {
+    row-gap: 30px;
+}
+
 .katalog-produk .row > div {
     display: flex;
 }
 
 .katalog-produk .single_course {
-    width: 100%;
     height: 100%;
+    margin-bottom: 0;
 }
 
 .katalog-produk .single_c_img {
     width: 100%;
-    height: 200px;
+    height: 300px;
 	position: relative;
     overflow: visible;
 }
@@ -262,7 +267,7 @@ margin-top: 0px;
 .katalog-produk .single_c_img img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
 }
 
@@ -295,6 +300,11 @@ margin-top: 0px;
 
 .katalog-produk .single_course h4 {
     margin-top: 40px;
+}
+
+.katalog-produk .single_c_img .bg-light {
+    width: 100%;
+    height: 100% !important;
 }
 
 /*

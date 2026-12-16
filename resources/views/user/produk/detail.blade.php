@@ -56,11 +56,11 @@
                     <i class="fa fa-shopping-cart"></i>
                 </button>
             </form>
-            <form action="{{  route('user.checkout.langsung', $produk->id) }}" method="POST">
+            <form action="{{ route('user.checkout.langsung', $produk->id) }}" method="GET">
                 @csrf
-                    <button type="submit" class="btn btn-outline-primary px-5 py-3" style="font-size: 16px;" {{ $produk->stok <= 0 ? 'disabled' : '' }}>
-                        Pesan Sekarang
-                    </button>
+                <button type="submit" class="btn btn-outline-primary px-5 py-3" style="font-size: 16px;">
+                    Pesan Sekarang
+                </button>
             </form>
 
         </div>

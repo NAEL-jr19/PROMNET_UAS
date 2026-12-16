@@ -175,7 +175,11 @@ class HomeController extends Controller
         ]);
 
         // Ambil isi keranjang dari session
-        $keranjang = session()->get('keranjang', []);
+        $checkoutLangsung = session()->get('checkout_langsung');
+
+        $keranjang = !empty($checkoutLangsung)
+            ? $checkoutLangsung
+            : session()->get('keranjang', []);
 
         if (empty($keranjang)) {
             return redirect()->route('user.beranda')->with('error', 'Keranjang belanja kamu masih kosong.');
@@ -231,7 +235,7 @@ class HomeController extends Controller
             DB::commit();
 
             // 4. Kosongkan keranjang dari session setelah pesanan berhasil disimpan
-            session()->forget('keranjang');
+            session()->forget(['keranjang', 'checkout_langsung']);
 
             return redirect()->route('user.beranda')->with('success', 'Pesanan berhasil dibuat dan sedang diproses!');
 
